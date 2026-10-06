@@ -119,6 +119,9 @@ pub mod proxy {
     pub mod loopback {
         include!(concat!(env!("OUT_DIR"), "/xray.proxy.loopback.rs"));
     }
+    pub mod masque {
+        include!(concat!(env!("OUT_DIR"), "/xray.proxy.masque.rs"));
+    }
     pub mod shadowsocks {
         include!(concat!(env!("OUT_DIR"), "/xray.proxy.shadowsocks.rs"));
     }
@@ -211,6 +214,24 @@ pub mod transport {
                     "/xray.transport.internet.finalmask.sudoku.rs"
                 ));
             }
+            pub mod udphop {
+                include!(concat!(
+                    env!("OUT_DIR"),
+                    "/xray.transport.internet.finalmask.udphop.rs"
+                ));
+            }
+            pub mod xdns {
+                include!(concat!(
+                    env!("OUT_DIR"),
+                    "/xray.transport.internet.finalmask.xdns.rs"
+                ));
+            }
+            pub mod xicmp {
+                include!(concat!(
+                    env!("OUT_DIR"),
+                    "/xray.transport.internet.finalmask.xicmp.rs"
+                ));
+            }
             pub mod xmc {
                 include!(concat!(
                     env!("OUT_DIR"),
@@ -240,6 +261,9 @@ pub mod transport {
         pub mod kcp {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.kcp.rs"));
         }
+        pub mod masque {
+            include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.masque.rs"));
+        }
         pub mod reality {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.reality.rs"));
         }
@@ -257,6 +281,9 @@ pub mod transport {
         }
         pub mod websocket {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.websocket.rs"));
+        }
+        pub mod xdrive {
+            include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.xdrive.rs"));
         }
     }
 }
