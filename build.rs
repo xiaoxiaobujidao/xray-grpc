@@ -66,6 +66,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "Xray-core/proxy/wireguard/config.proto",
                 // Transport 配置
                 "Xray-core/transport/internet/config.proto",
+                "Xray-core/transport/internet/finalmask/filter/config.proto",
                 "Xray-core/transport/internet/finalmask/fragment/config.proto",
                 "Xray-core/transport/internet/finalmask/salamander/config.proto",
                 "Xray-core/transport/internet/finalmask/header/custom/config.proto",
