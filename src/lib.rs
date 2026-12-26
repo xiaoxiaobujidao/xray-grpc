@@ -95,9 +95,6 @@ pub mod app {
 
 // Proxy 配置
 pub mod proxy {
-    pub mod blackhole {
-        include!(concat!(env!("OUT_DIR"), "/xray.proxy.blackhole.rs"));
-    }
     pub mod dns {
         include!(concat!(env!("OUT_DIR"), "/xray.proxy.dns.rs"));
     }
@@ -147,6 +144,9 @@ pub mod proxy {
         }
         pub mod outbound {
             include!(concat!(env!("OUT_DIR"), "/xray.proxy.vless.outbound.rs"));
+        }
+        pub mod reverse {
+            include!(concat!(env!("OUT_DIR"), "/xray.app.reverse.rs"));
         }
     }
     pub mod vmess {
@@ -208,6 +208,12 @@ pub mod transport {
                     "/xray.transport.internet.finalmask.noise.rs"
                 ));
             }
+            pub mod proxyprotocol {
+                include!(concat!(
+                    env!("OUT_DIR"),
+                    "/xray.transport.internet.finalmask.proxyprotocol.rs"
+                ));
+            }
             pub mod realm {
                 include!(concat!(
                     env!("OUT_DIR"),
@@ -218,6 +224,12 @@ pub mod transport {
                 include!(concat!(
                     env!("OUT_DIR"),
                     "/xray.transport.internet.finalmask.sudoku.rs"
+                ));
+            }
+            pub mod turn {
+                include!(concat!(
+                    env!("OUT_DIR"),
+                    "/xray.transport.internet.finalmask.turn.rs"
                 ));
             }
             pub mod udphop {
@@ -270,20 +282,17 @@ pub mod transport {
         pub mod masque {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.masque.rs"));
         }
+        pub mod raw {
+            include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.raw.rs"));
+        }
         pub mod reality {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.reality.rs"));
         }
         pub mod splithttp {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.splithttp.rs"));
         }
-        pub mod tcp {
-            include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.tcp.rs"));
-        }
         pub mod tls {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.tls.rs"));
-        }
-        pub mod udp {
-            include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.udp.rs"));
         }
         pub mod websocket {
             include!(concat!(env!("OUT_DIR"), "/xray.transport.internet.websocket.rs"));
